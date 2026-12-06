@@ -7,15 +7,6 @@
 
 
 Придуман в 2026 году разработчиком ntcd_lol на базе сборных концептов с C++, Zig, Rust и других низкоуровневых языков.
-<!--- 
-if(world.isExecutableBy(me)) {
-    // Then I can
-    // Then I can be your only
-    // EXECUTION
-    you.setExecution(me.toExecution());
-}
-
-// Этот код можно повторить на N, но лучше скажи - откуда он? Сожми это как лимоны, из которых Джонсон из Portal 2 мог бы приготовить лимонад, но отказался.  --->
 
 Содержание:
 1. Риторика
@@ -219,7 +210,6 @@ dot foo(bar: int) -> float {
     // ...
 };
 ```
-<!--- Мне очень нравится этот код, хотелось бы его увидеть в 64 символах. --->
 Заметили паттерн? Мы берем все что далее названия и показываем саму вариативность выхода или входа функции.
 N просто смотрит на сам вызов функции и самостаятельно определяет что ему необходимо подставять.
 
@@ -352,4 +342,39 @@ local namespace MyNS2 {
 
 > [!WARNING]
 > IN DEVELOPMENT
-<!--- Подсказки за краями того что ты ожидаешь. :> --->
+
+
+
+<!--- Пример CLI (все что с "///" - комментарии пояснения, не входящие в вывод): 
+~$ nlang
+N Language Compiler - Prototype 0.0.1.0+dev. (For WinNT 10.0 26300+ (26H2+))
+--++==::+-
+Input File: None
+Output File: None
+Error [XX:XX:XXXX]: Where is no input file. /// XX:XX:XXXX - Первые XX - Этап обработки кода, XX - Раздел ошибки, XXXX - сама ошибка
+
+Cannot to compile.
+~$ nlang example/hello.n
+N Language Compiler - Prototype 0.0.1.0+dev. (For WinNT 10.0 26300+ (26H2+))
+--++==::+-
+Input File: example/hello.n
+Output File: hello.exe
+
+Compiled successfully.
+
+~$ ./hello.exe
+Hello, World!
+
+~$ nlang example/err_margs.n -o error.exe
+N Language Compiler - Prototype 0.0.1.0+dev. (For WinNT 10.0 26300+ (26H2+))
+--++==::+-
+Input File: example/err_margs.n
+Output File: error.exe
+
+Error [3:01:01]: Amount of arguments bigger, than limit (257 vs. 256). Here:
+  - |
+  1 | dot setlist(mylist: auto*, el[n]: auto ..256) -> mylist: auto* { // Error [3:01:01]: Amount of arguments bigger, than limit. (257 vs. 256) // (4 - forward check, 01 - functions, 01 - argument max error)
+  ^ |                            ^~~~~~~~~~~~~~~~^
+  2 |    mylist = el;
+
+Cannot to compile. ---!>
