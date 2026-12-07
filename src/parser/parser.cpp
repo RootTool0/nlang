@@ -833,9 +833,13 @@ TypePtr Parser::parseTypeSuffix(TypePtr base) {
         }
 
         if (match(TokenKind::Tilde)) {
-            if (base) {
-                base->strong = true;
-            }
+            // `~` is the pointer marker (while `*` is a dynamic array).
+            auto pointer = std::make_unique<TypeNode>();
+            pointer->kind = AstTypeKind::Pointer;
+            pointer->span = base ? base->span : spanOf(current());
+            pointer->strong = true;
+            pointer->element = std::move(base);
+            base = std::move(pointer);
             continue;
         }
 

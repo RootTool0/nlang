@@ -752,6 +752,14 @@ add_test(NAME e2e_address_of_wip
         -DEXPECTED=0
         -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/e2e/check_exit.cmake)
 
+add_test(NAME e2e_pointer_tilde_wip
+    COMMAND ${CMAKE_COMMAND}
+        -DNLANG=$<TARGET_FILE:nlang>
+        -DSOURCE=${CMAKE_CURRENT_SOURCE_DIR}/tests/e2e/pointer_tilde_wip.n
+        -DEXE=${CMAKE_CURRENT_BINARY_DIR}/e2e_pointer_tilde_wip.exe
+        -DEXPECTED=0
+        -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/e2e/check_exit.cmake)
+
 add_test(NAME e2e_later_body_struct_copy_wip
     COMMAND ${CMAKE_COMMAND}
         -DNLANG=$<TARGET_FILE:nlang>
@@ -775,6 +783,15 @@ add_test(NAME e2e_nlib_preload
         -DEXE=${CMAKE_CURRENT_BINARY_DIR}/e2e_nlib_preload.exe
         -DEXPECTED=32
         -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/e2e/check_exit.cmake)
+
+add_test(NAME e2e_postprocess_minimal_link
+    COMMAND ${CMAKE_COMMAND}
+        -DNLANG=$<TARGET_FILE:nlang>
+        -DSOURCE=${CMAKE_CURRENT_SOURCE_DIR}/tests/e2e/empty_program.n
+        -DEXE=${CMAKE_CURRENT_BINARY_DIR}/e2e_postprocess_minimal_link.exe
+        -DEXPECTED=0
+        -DMAXSIZE=16384
+        -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/e2e/check_size.cmake)
 
 add_test(NAME e2e_safe_cast_fallback_wip
     COMMAND ${CMAKE_COMMAND}

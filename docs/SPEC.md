@@ -226,3 +226,12 @@ External symbols are declared in an `@extern` block:
 
 Without a library string the symbol is resolved by the linker from the default
 runtime libraries.
+
+## Type markers (WIP)
+
+* `T*` - dynamic array of `T` (`char*` is the standard byte/string array).
+* `T~` - pointer to `T` (accepted by the parser; lowered like a pointer).
+* `T&` - lifetime/reference marker (used for out/inout parameters).
+* `T[N]` - fixed array; `T[]` - slice; `[T]` - fixed-type marker.
+
+Element-scaled indexing for non-`char` dynamic arrays is still WIP (indexing is byte-based today).

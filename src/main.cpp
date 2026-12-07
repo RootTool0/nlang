@@ -27,6 +27,7 @@ struct CliOptions {
     bool emitObj = false;
     bool verbose = false;
     bool debugInfo = false;
+    bool postprocess = true;
     std::string input;
     std::string output;
     std::string cc;
@@ -71,6 +72,8 @@ void printHelp() {
     std::printf("  --dump-ast         Print the parsed AST and exit.\n");
     std::printf("  --check            Parse and type-check without codegen.\n");
     std::printf("  --run              Run the produced executable.\n");
+    std::printf("  --postprocess      Trim the link to what the program uses (default).\n");
+    std::printf("  --no-postprocess   Disable the minimal-link post-processing.\n");
     std::printf("  --llvm-selftest    Check the bundled LLVM-C backend.\n");
     std::printf("  --version          Print the compiler version.\n");
     std::printf("  --help             Show this help.\n");
@@ -216,25 +219,41 @@ int compileFile(const std::string& input, const CliOptions& cli) {
         clang = "clang++";
     }
 
-    std::string command = "call " + quote(clang) + " " +
-                          quote(objPath.string()) + " -o " + quote(output.string());
-    if (cli.debugInfo) command += " -g";
+    std::string common = "call " + quote(clang) + " " +
+                         quote(objPath.string()) + " -o " + quote(output.string());
+    if (cli.debugInfo) common += " -g";
     for (const std::string& dir : cli.linkDirs) {
-        command += " -L" + quote(dir);
+        common += " -L" + quote(dir);
     }
     for (const std::string& lib : codegen.externLibraries()) {
-        command += " -l" + lib;
+        common += " -l" + lib;
     }
     for (const std::string& lib : cli.linkLibs) {
-        command += " -l" + lib;
+        common += " -l" + lib;
     }
     for (const std::string& arg : cli.linkArgs) {
-        command += " " + arg;
+        common += " " + arg;
     }
-    if (cli.verbose) {
-        std::fprintf(stderr, "[nlang] link: %s\n", command.c_str());
+
+    int linkResult = -1;
+    // PostProcess: when the program only needs the Win32 API, skip the CRT
+    // startup and link just kernel32 (a few KB instead of ~100 KB). If any
+    // CRT symbol is referenced the probe link fails and we fall back below.
+    if (cli.postprocess) {
+        const std::string probe = common +
+            " -Wl,/ENTRY:main -Wl,/NODEFAULTLIB -lkernel32 >nul 2>&1";
+        if (cli.verbose) {
+            std::fprintf(stderr, "[nlang] link probe: %s\n", probe.c_str());
+        }
+        linkResult = std::system(probe.c_str());
     }
-    const int linkResult = std::system(command.c_str());
+    if (linkResult != 0) {
+        const std::string command = common;
+        if (cli.verbose) {
+            std::fprintf(stderr, "[nlang] link: %s\n", command.c_str());
+        }
+        linkResult = std::system(command.c_str());
+    }
     std::filesystem::remove(objPath, ec);
 
     if (linkResult != 0) {
@@ -463,7 +482,9 @@ int main(int argc, char** argv) {
             if (isOption(arg, "--run")) { cli.run = true; continue; }
             if (isOption(arg, "--emit-llvm")) { cli.emitLLVM = true; continue; }
             if (isOption(arg, "--emit-obj") || isOption(arg, "-c")) { cli.emitObj = true; continue; }
-            if (isOption(arg, "--acec") || isOption(arg, "--postprocess")) { continue; }
+            if (isOption(arg, "--postprocess")) { cli.postprocess = true; continue; }
+            if (isOption(arg, "--no-postprocess")) { cli.postprocess = false; continue; }
+            if (isOption(arg, "--acec")) { continue; }
             std::fprintf(stderr, "Error: unknown option '%s'\n", arg);
             return 2;
         }

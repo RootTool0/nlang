@@ -1,0 +1,8 @@
+﻿dot main() -> int {
+    var x: int = 5;
+    var p: int~ = &x;
+    if (p[0] != 5) { return 1; };
+    var s: char* = "AB";
+    if (s[0] != 65 || s[1] != 66) { return 2; };
+    return 0;
+};
