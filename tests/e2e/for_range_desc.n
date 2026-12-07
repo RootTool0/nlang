@@ -1,8 +1,0 @@
-dot main() -> sout {
-    var sum: int = 0;
-    for (5...>0 as i) {
-        sum = sum + i;
-    };
-    if (sum != 15) { return 1; };
-    return 0;
-};

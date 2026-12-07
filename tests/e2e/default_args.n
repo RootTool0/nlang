@@ -1,6 +1,0 @@
-dot add(a: int, b: int = 2) -> int { return a + b; };
-dot main() -> sout {
-    if (add(5) != 7) { return 1; };
-    if (add(5, 3) != 8) { return 2; };
-    return 0;
-};

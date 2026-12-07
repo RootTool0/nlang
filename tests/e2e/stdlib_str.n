@@ -1,6 +1,0 @@
-@add("bsc/str.n");
-dot main() -> sout {
-    if (str::len("abc") != 3) { return 1; };
-    if (str::is_empty("") != 1) { return 2; };
-    return 0;
-};

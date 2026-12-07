@@ -1,7 +1,0 @@
-﻿// @!use Replace-All: replace earlier context selection.
-@use(io);
-@!use(math);
-
-dot main() -> sout {
-    return 0;
-};

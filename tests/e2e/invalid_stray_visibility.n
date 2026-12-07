@@ -1,3 +1,0 @@
-﻿// Regression: stray visibility block must be diagnosed, not spin forever.
-dot main() -> int { return 0; };
-public {

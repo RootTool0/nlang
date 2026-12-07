@@ -1,9 +1,0 @@
-dot main() -> sout {
-    var x: int = 65;
-    var y: i64 = x -> i64;
-    var z: int = y -> int;
-    if (z != 65) { return 1; };
-    var r: int = x ?-> int;
-    if (r != 65) { return 2; };
-    return 0;
-};

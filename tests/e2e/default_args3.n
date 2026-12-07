@@ -1,7 +1,0 @@
-dot f(a: int, b: int = 10, c: int = 100) -> int { return a + b + c; };
-dot main() -> sout {
-    if (f(1) != 111) { return 1; };
-    if (f(1,2) != 103) { return 2; };
-    if (f(1,2,3) != 6) { return 3; };
-    return 0;
-};

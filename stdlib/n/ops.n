@@ -1,9 +1,0 @@
-oper (value: auto) -> (target: auto) {
-    // builtin cast (compiler fallback while oper-lowering is WIP)
-    return value;
-};
-
-oper (value: auto) ?-> (target: auto) {
-    // safe cast (compiler fallback while oper-lowering is WIP)
-    return value;
-};

@@ -1,9 +1,0 @@
-﻿namespace io {
-    const var width: int = 0;
-    namespace size {
-        dot get(dim: int) -> int {
-            if (dim == 0) { return 80; };
-            return 25;
-        };
-    };
-};

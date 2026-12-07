@@ -1,9 +1,0 @@
-const local var {
-    hmath = @add("bsc/hmath.n")
-};
-
-dot main() -> sout {
-    if (hmath::pow_int(2, 5) != 32) { return 1; };
-    if (hmath::gcd(54, 24) != 6) { return 2; };
-    return 0;
-};

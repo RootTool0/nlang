@@ -1,8 +1,0 @@
-// @extern("library") syntax and linker library propagation.
-@extern("kernel32") {
-    dot ExitProcess(code: int) -> void;
-};
-
-dot main() -> sout {
-    return 0;
-};

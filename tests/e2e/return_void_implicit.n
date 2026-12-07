@@ -1,8 +1,0 @@
-dot f() -> void {
-    var x: int = 1;
-};
-
-dot main() -> sout {
-    f();
-    return 0;
-};

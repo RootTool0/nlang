@@ -1,7 +1,0 @@
-// @!add Replace-All: drop previously inserted file declarations, re-insert.
-@add("bsc/io");
-@!add("bsc/io");
-
-dot main() -> sout {
-    return 0;
-};

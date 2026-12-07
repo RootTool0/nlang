@@ -1,6 +1,0 @@
-// @preset accepted; preset add intent for include-like files.
-@preset("add");
-
-dot main() -> sout {
-    return 0;
-};

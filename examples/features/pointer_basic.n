@@ -1,4 +1,0 @@
-dot main() -> sout {
-    var x: int = 1;
-    return 0;
-};

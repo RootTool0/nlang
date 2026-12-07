@@ -1,9 +1,0 @@
-@extern {
-    dot strlen(char* s) -> usize;
-};
-dot main() -> sout {
-    var s: char* = "abc";
-    var n: int = len(s);
-    if (n == 3) { return 0; };
-    return 1;
-};

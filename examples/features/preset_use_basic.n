@@ -1,7 +1,0 @@
-﻿// @preset and @use accepted together.
-@preset("add");
-@use(io);
-
-dot main() -> sout {
-    return 0;
-};

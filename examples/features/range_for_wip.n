@@ -1,8 +1,0 @@
-dot main() -> sout {
-    var s: int = 0;
-    for (0...<5 as i) {
-        s = s + i;
-    };
-    if (s != 10) { return 1; };
-    return 0;
-};

@@ -1,8 +1,0 @@
-/* Disassemblers for the vendored LLVM-C headers. */
-#ifndef LLVM_DISASSEMBLER
-#define LLVM_DISASSEMBLER(TargetName)
-#endif
-
-LLVM_DISASSEMBLER(X86)
-
-#undef LLVM_DISASSEMBLER
