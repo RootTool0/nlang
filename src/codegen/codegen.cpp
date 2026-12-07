@@ -953,7 +953,7 @@ bool Codegen::emitFunction(const Decl& decl, const std::string& key,
     bool ok = true;
     for (std::size_t i = 0; i < decl.variants.size(); ++i) {
         const FunctionVariant& variant = decl.variants[i];
-        if (variant.body.empty()) {
+        if (!variant.hasBody) {
             continue;
         }
         const FunctionInfo* info = nullptr;

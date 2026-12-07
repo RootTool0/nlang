@@ -332,6 +332,7 @@ DeclPtr Parser::parseFunction(bool isOper) {
 
         if (at(TokenKind::LBrace)) {
             variant.body = parseBlock();
+            variant.hasBody = true;
         } else {
             variant.body.clear();
         }
@@ -504,6 +505,7 @@ void Parser::parseOperSignature(Decl& decl) {
 
     if (at(TokenKind::LBrace)) {
         variant.body = parseBlock();
+        variant.hasBody = true;
     }
     decl.variants.push_back(std::move(variant));
     match(TokenKind::Semicolon);

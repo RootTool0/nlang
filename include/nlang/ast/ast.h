@@ -123,6 +123,8 @@ struct FunctionVariant {
     std::vector<Param> params;
     std::optional<ReturnClause> ret;
     std::vector<StmtPtr> body;
+    // True when `{ ... }` was written, even if it is empty (`{}`).
+    bool hasBody = false;
 };
 
 enum class StmtKind {
