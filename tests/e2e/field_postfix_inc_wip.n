@@ -1,0 +1,14 @@
+unstable class C {
+    public { var size: int; oper init(){ size = 0; }; };
+    dot inc() -> void { size++; };
+    dot dec() -> void { size--; };
+};
+
+dot main() -> sout {
+    var c: C;
+    c.inc();
+    if (c.size != 1) { return 1; };
+    c.dec();
+    if (c.size != 0) { return 2; };
+    return 0;
+};

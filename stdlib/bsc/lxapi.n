@@ -1,0 +1,43 @@
+// Minimal POSIX/Linux bindings (WIP).
+namespace lxapi {
+    @extern {
+        dot getpid() -> int;
+        dot getppid() -> int;
+        dot sleep(seconds: int) -> int;
+        dot getuid() -> int;
+        dot geteuid() -> int;
+        dot getgid() -> int;
+        dot getegid() -> int;
+    };
+
+    // Current process ID.
+    dot pid() -> int {
+        return getpid();
+    };
+
+    // Parent process ID.
+    dot ppid() -> int {
+        return getppid();
+    };
+
+    // Sleep for the given number of seconds.
+    dot sleep_s(seconds: int) -> int {
+        return sleep(seconds);
+    };
+
+    dot uid() -> int {
+        return getuid();
+    };
+
+    dot euid() -> int {
+        return geteuid();
+    };
+
+    dot gid() -> int {
+        return getgid();
+    };
+
+    dot egid() -> int {
+        return getegid();
+    };
+};

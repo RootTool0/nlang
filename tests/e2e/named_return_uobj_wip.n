@@ -1,0 +1,9 @@
+﻿dot getPos(int x, int y) -> {pos: int | error: int}: uobj {
+    if (x <= 0) { error = 1; return; };
+    pos = x + y;
+    error = 0;
+};
+
+dot main() -> int {
+    return getPos(2, 3);
+};

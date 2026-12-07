@@ -1,0 +1,17 @@
+@extern {
+    dot malloc(usize size) -> char*;
+    dot free(char* ptr) -> void;
+};
+
+dot main() -> sout {
+    var p: char* = malloc(4);
+    if (p == 0) { return 2; };
+    p[0] = 7;
+    p[1] = 9;
+    var q: char* = p;
+    q += 1;
+    var v: int = q[0];
+    free(p);
+    if (v != 9) { return 1; };
+    return 0;
+};

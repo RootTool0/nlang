@@ -5,8 +5,8 @@ const local var {
 
 unstable class vector {
     private {
-        var dat: auto*;
-        var size: [usize]; // fixed в таком виде под вопросом
+        var data: auto*;
+    var size: [usize]; // [T] is the fixed-type marker
         var capacity: [usize];
     };
 

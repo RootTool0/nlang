@@ -1,0 +1,9 @@
+const local var {
+    mem = @add("bsc/mem.n")
+};
+
+dot main() -> sout {
+    var p: char* = mem::alloc(16);
+    mem::release(p);
+    return 0;
+};

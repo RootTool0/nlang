@@ -1,0 +1,9 @@
+﻿dot main() -> int {
+    var big: i64 = 300;
+    var small: i8 = big ?-> i8;
+    if (small != 0) { return 1; };
+    var ok: i64 = 5;
+    var okSmall: i8 = ok ?-> i8;
+    if (okSmall != 5) { return 2; };
+    return 0;
+};

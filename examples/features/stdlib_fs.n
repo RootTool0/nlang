@@ -1,0 +1,11 @@
+const local var {
+    fs = @add("bsc/fs.n")
+};
+
+dot main() -> sout {
+    var f: char* = fs::open("example.txt", "r");
+    if (f != 0) {
+        fs::close(f);
+    };
+    return 0;
+};

@@ -1,0 +1,22 @@
+﻿form FragmentBody { var x: int, var y: int, var type: int };
+class Shake {
+    private { var body: later; };
+    public {
+        oper init() -> int {
+            this=>body[1] = [40, 12, 1];
+            this=>body[2] = [39, 12, 0];
+            return 0;
+        };
+        dot gx() -> int { return this=>body[1].x; };
+        dot gy() -> int { return this=>body[2].y; };
+        dot gt() -> int { return this=>body[2].type; };
+    };
+};
+dot main() -> int {
+    var s: instance @ Shake = Shake;
+    s.init();
+    if (s.gx() != 40) { return 1; };
+    if (s.gy() != 12) { return 2; };
+    if (s.gt() != 0) { return 3; };
+    return 0;
+};

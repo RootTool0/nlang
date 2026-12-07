@@ -1,0 +1,7 @@
+// @!del Replace-All removes an inserted file and its declarations.
+@add("bsc/io");
+@!del("bsc/io");
+
+dot main() -> sout {
+    return 0;
+};

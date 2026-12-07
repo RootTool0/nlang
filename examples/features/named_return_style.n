@@ -1,0 +1,8 @@
+dot calc(int x) -> result: int {
+    result = x + 3;
+};
+
+dot main() -> sout {
+    var value: int = calc(2);
+    if (value != 5) { return 1; };
+};

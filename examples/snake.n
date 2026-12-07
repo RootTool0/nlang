@@ -33,7 +33,7 @@ stable class Terminal {
                 return;
             };
 
-            pos = ((y - 1) * this=>width) + x;
+            pos = ((y - 1) * this=>width) + (x - 1);
             error = 0;
         };
     };
@@ -44,12 +44,18 @@ stable class Terminal {
             this=>height = io::size.get(io::height);
             this=>numChar = this=>width * this=>height;
 
-            if (this=>width <= 0 ||
-                this=>height <= 0 ||
-                this=>numChar > MAX_CELLS) {
-                err("Unsupported terminal dimensions");
-                return 1;
+            if (this=>width <= 0 || this=>height <= 0) {
+                this=>width = 80;
+                this=>height = 25;
             };
+
+            // The screen buffer is a fixed 64 KB block; play in a smaller
+            // area instead of refusing to start on huge terminals.
+            if (this=>numChar > 60000) {
+                this=>width = 80;
+                this=>height = 25;
+            };
+            this=>numChar = this=>width * this=>height;
 
             now(this=>buffer)?->char[this=>numChar] buffer = ['' * numChar];
 
@@ -91,7 +97,7 @@ stable class Terminal {
                 return 1;
             };
 
-            io::bout(this=>buffer, flush=true);
+            io::bout(this=>buffer, this=>width, this=>height, flush=true);
             return 0;
         };
 
@@ -132,16 +138,19 @@ stable class Shake {
                 this=>seed =
                     ((this=>seed * 1103515245) + 12345)
                     % 2147483647;
+                if (this=>seed < 0) { this=>seed = 0 - this=>seed; };
 
+                // Keep food inside the border (1..width and 1..height are walls).
                 this=>foodX =
-                    (this=>seed % this=>terminal.getWidth()) + 1;
+                    (this=>seed % (this=>terminal.getWidth() - 2)) + 2;
 
                 this=>seed =
                     ((this=>seed * 1103515245) + 12345)
                     % 2147483647;
+                if (this=>seed < 0) { this=>seed = 0 - this=>seed; };
 
                 this=>foodY =
-                    (this=>seed % this=>terminal.getHeight()) + 1;
+                    (this=>seed % (this=>terminal.getHeight() - 2)) + 2;
 
                 if (!this=>occupies(
                     this=>foodX,
@@ -161,12 +170,12 @@ stable class Shake {
             var w: int = this=>terminal.getWidth();
             var h: int = this=>terminal.getHeight();
 
-            for (0...<=w as x) { // maybe, i can to remake syntax
+            for (1...<=w as x) { // maybe, i can to remake syntax
                 this=>terminal.put('#', x, 1);
                 this=>terminal.put('#', x, h);
             };
 
-            for (0...<=h as y) {
+            for (1...<=h as y) {
                 this=>terminal.put('#', 1, y);
                 this=>terminal.put('#', w, y);
             };
@@ -206,9 +215,9 @@ stable class Shake {
 
             this=>drawSnake();
 
-            var lowbuffer: char* = " score: " + this=>score?->char* + " | WASD / arrows | Q - quit\n"
+            var lowbuffer: char* = " score: " + this=>score?->char* + " | WASD / arrows | Q - quit"
             for (int i = 0; i < length(lowbuffer); i++) {
-                this=>terminal.put(lowbuffer[i], this=>terminal.height, i);
+                this=>terminal.put(lowbuffer[i], i + 1, this=>terminal.height);
             };
 
             io::out("\x1b[H");
@@ -307,7 +316,7 @@ stable class Shake {
             var w: int = this=>terminal.getWidth();
             var h: int = this=>terminal.getHeight();
 
-            // столкновение со стеной.
+            // Wall collision.
             if (nx <= 1 || nx >= w ||
                 ny <= 1 || ny >= h) {
                 this=>alive = false;
@@ -317,8 +326,7 @@ stable class Shake {
             this=>growing =
                 (nx == this=>foodX && ny == this=>foodY);
 
-            // при обычном движении хвост освобождается,
-            // поэтому вход в его текущую клетку допустим.
+            // Body collision: the tail cell moves away unless growing.
             var collisionLimit: int = this=>len;
 
             if (!this=>growing) {
@@ -343,7 +351,7 @@ stable class Shake {
                 this=>score += 10;
             };
 
-            // сдвигаем сегменты от хвоста к голове.
+            // Shift the body from the tail.
             for (this=>len...>=2 as i) {
                 this=>body[i] = this=>body[i - 1];
             };

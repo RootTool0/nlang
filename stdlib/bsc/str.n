@@ -1,0 +1,49 @@
+namespace str {
+    @extern {
+        dot strlen(text: char*) -> int;
+        dot strcmp(a: char*, b: char*) -> int;
+        dot strncmp(a: char*, b: char*, n: int) -> int;
+        dot strcpy(dst: char*, src: char*) -> char*;
+        dot strncpy(dst: char*, src: char*, n: int) -> char*;
+        dot strcat(dst: char*, src: char*) -> char*;
+        dot strchr(s: char*, c: int) -> char*;
+    };
+
+    dot len(text: char*) -> int {
+        return strlen(text);
+    };
+
+    dot is_empty(text: char*) -> int {
+        if (strlen(text) == 0) {
+            return 1;
+        };
+        return 0;
+    };
+
+    dot eq(a: char*, b: char*) -> int {
+        if (strcmp(a, b) == 0) {
+            return 1;
+        };
+        return 0;
+    };
+
+    dot cmp(a: char*, b: char*) -> int {
+        return strcmp(a, b);
+    };
+
+    dot copy(dst: char*, src: char*) -> char* {
+        return strcpy(dst, src);
+    };
+
+    dot ncopy(dst: char*, src: char*, n: int) -> char* {
+        return strncpy(dst, src, n);
+    };
+
+    dot cat(dst: char*, src: char*) -> char* {
+        return strcat(dst, src);
+    };
+
+    dot find_char(s: char*, c: int) -> char* {
+        return strchr(s, c);
+    };
+};

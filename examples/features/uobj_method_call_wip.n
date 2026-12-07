@@ -1,0 +1,29 @@
+﻿class T {
+    public var width: int = 0;
+    public var height: int = 0;
+    public var bufferUpdated: bool = false;
+    public oper init() -> int {
+        this=>width = 10;
+        this=>height = 3;
+        this=>bufferUpdated = true;
+        return 0;
+    };
+    static dot getPos(int x, int y) -> {pos: int | error: int}: uobj {
+        if (x <= 0 || y <= 0 || x > this=>width || y > this=>height) { error = 1; return; };
+        if (!this=>bufferUpdated) { error = 2; return; };
+        pos = ((y - 1) * this=>width) + x;
+        error = 0;
+    };
+    public dot put(char c, int x, int y) -> int {
+        var pos: int;
+        var error: int;
+        pos = getPos(x, y);
+        if (error != 0) { return 100 + error; };
+        return pos;
+    };
+};
+dot main() -> int {
+    var t: instance @ T = T;
+    t.init();
+    return t.put('#', 1, 1);
+};

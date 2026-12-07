@@ -1,0 +1,7 @@
+class B { public { var x: int; dot init() -> void { this.x = 3; }; }; };
+dot main() -> sout {
+    var b: instance @ B;
+    b.init();
+    if (b.x != 3) { return 1; };
+    return 0;
+};

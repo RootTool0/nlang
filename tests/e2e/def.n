@@ -1,0 +1,6 @@
+// @def compiler function: file-scope definition like a smart #define.
+@def answer: int = 42;
+
+dot main() -> sout {
+    return answer;
+};

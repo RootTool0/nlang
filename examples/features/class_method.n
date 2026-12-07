@@ -1,0 +1,17 @@
+class Counter {
+    public {
+        var value: int;
+        dot next() -> int {
+            this.value = this.value + 1;
+            return this.value;
+        };
+    };
+};
+
+dot main() -> sout {
+    var c: Counter;
+    c.value = 0;
+    c.next();
+    c.next();
+    return c.value - 2;
+};

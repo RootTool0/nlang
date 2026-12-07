@@ -1,0 +1,6 @@
+// Milestone M4 end-to-end test: no stdlib, only core language.
+dot main() -> sout {
+    var x: int = 40;
+    var y: int = 2;
+    return x + y;
+};

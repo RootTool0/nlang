@@ -1,0 +1,9 @@
+﻿// Builtin len() returns the number of elements in a fixed-size array.
+dot main() -> sout {
+    var a: int[4];
+    var n: int = len(a);
+    if (n != 4) {
+        return 1;
+    };
+    return 0;
+};

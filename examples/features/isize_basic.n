@@ -1,0 +1,21 @@
+// Basic isize example.
+dot add(a: isize, b: isize) -> isize {
+    return a + b;
+};
+
+dot main() -> sout {
+    var x: isize = 5;
+    var y: isize = 2;
+    var z: isize = add(x, y);
+
+    if (z != 7) {
+        return 1;
+    };
+
+    var diff: isize = x - y;
+    if (diff != 3) {
+        return 2;
+    };
+
+    return 0;
+};

@@ -1,0 +1,11 @@
+﻿form P { var x: int, var y: int, var t: int };
+class G {
+    public var body: P[8];
+    public oper init() -> int {
+        this=>body[1] = [40, 12, 1];
+        this=>body[2] = [39, 12, 0];
+        return 0;
+    };
+    public dot gx() -> int { return this=>body[1].x + this=>body[2].x; };
+};
+dot main() -> int { var g: instance @ G = G; g.init(); return g.gx(); };

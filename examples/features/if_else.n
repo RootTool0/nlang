@@ -1,0 +1,18 @@
+// Basic if/else example.
+dot check(n: int) -> int {
+    if (n > 0) {
+        return 1;
+    } else {
+        return 0;
+    };
+};
+
+dot main() -> sout {
+    if (check(5) != 1) {
+        return 1;
+    };
+    if (check(0) != 0) {
+        return 2;
+    };
+    return 0;
+};

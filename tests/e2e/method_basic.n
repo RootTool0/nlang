@@ -1,0 +1,17 @@
+class Counter {
+    public {
+        var v: int;
+        dot inc() -> int {
+            this.v = this.v + 1;
+            return this.v;
+        };
+    };
+};
+dot main() -> sout {
+    var c: Counter;
+    c.v = 0;
+    c.inc();
+    c.inc();
+    if (c.v != 2) { return 1; };
+    return 0;
+};

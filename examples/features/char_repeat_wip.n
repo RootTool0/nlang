@@ -1,0 +1,5 @@
+﻿@extern { dot strlen(s: char*) -> int; }
+dot main() -> int {
+    var s: char* = 'a' * 5;
+    return strlen(s);
+};

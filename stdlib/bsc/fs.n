@@ -1,0 +1,45 @@
+// Basic N standard library: file system wrappers.
+namespace fs {
+    @extern {
+        dot fopen(path: char*, mode: char*) -> char*;
+        dot fclose(f: char*) -> int;
+        dot fputs(s: char*, f: char*) -> int;
+        dot fgets(buf: char*, n: int, f: char*) -> char*;
+        dot fread(buf: char*, size: int, count: int, f: char*) -> int;
+        dot fwrite(buf: char*, size: int, count: int, f: char*) -> int;
+        dot remove(path: char*) -> int;
+        dot rename(oldp: char*, newp: char*) -> int;
+    };
+
+    dot open(path: char*, mode: char*) -> char* {
+        return fopen(path, mode);
+    };
+
+    dot close(f: char*) -> int {
+        return fclose(f);
+    };
+
+    dot write_text(f: char*, s: char*) -> int {
+        return fputs(s, f);
+    };
+
+    dot read_line(buf: char*, n: int, f: char*) -> char* {
+        return fgets(buf, n, f);
+    };
+
+    dot read(buf: char*, size: int, count: int, f: char*) -> int {
+        return fread(buf, size, count, f);
+    };
+
+    dot write(buf: char*, size: int, count: int, f: char*) -> int {
+        return fwrite(buf, size, count, f);
+    };
+
+    dot remove_file(path: char*) -> int {
+        return remove(path);
+    };
+
+    dot rename_file(oldp: char*, newp: char*) -> int {
+        return rename(oldp, newp);
+    };
+};

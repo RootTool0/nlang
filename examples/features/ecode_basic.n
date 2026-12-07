@@ -1,0 +1,5 @@
+dot main() -> ecode {
+    var e: ecode = 0;
+    if (e != 0) { return 1; };
+    return e;
+};

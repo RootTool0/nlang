@@ -1,0 +1,4 @@
+namespace math2 {
+    dot add(a: int, b: int) -> int { return a + b; };
+};
+dot main() -> sout { if (math2::add(2, 3) != 5) { return 1; }; return 0; };

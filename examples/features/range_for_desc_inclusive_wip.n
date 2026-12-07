@@ -1,0 +1,7 @@
+﻿dot main() -> int {
+    var sum: int = 0;
+    for (3...>=1 as i) {
+        sum += i;
+    };
+    return sum;
+};

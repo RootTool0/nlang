@@ -1,0 +1,4 @@
+dot main() -> sout {
+    err("boom");
+    return 0;
+};

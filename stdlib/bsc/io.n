@@ -1,0 +1,186 @@
+﻿// Basic N standard library: I/O (WIP).
+// Written in N on top of the C runtime (via @extern).
+namespace io {
+    @extern {
+        dot _write(fd: int, buf: char*, count: int) -> int;
+        dot strlen(text: char*) -> int;
+        dot putchar(c: int) -> int;
+        dot puts(s: char*) -> int;
+        dot getchar() -> int;
+        dot _kbhit() -> int;
+        dot _getch() -> int;
+    };
+
+    @extern("kernel32") {
+        dot GetStdHandle(nStdHandle: int) -> char*;
+        dot GetConsoleScreenBufferInfo(hConsoleOutput: char*, info: ScreenBufferInfo&) -> int;
+        dot GetConsoleMode(hConsoleHandle: char*, mode: int&) -> int;
+        dot SetConsoleMode(hConsoleHandle: char*, mode: int) -> int;
+    };
+
+    // Lets the classic conhost interpret ANSI cursor movement ("\x1b[H").
+    dot enable_ansi() -> int {
+        var h: char* = GetStdHandle(-11);
+        var mode: int = 0;
+        if (GetConsoleMode(h, &mode) == 0) { return 0; };
+        SetConsoleMode(h, mode | 4); // ENABLE_VIRTUAL_TERMINAL_PROCESSING
+        return 0;
+    };
+
+    // COORD/SMALL_RECT fields are SHORTs; keep i16 to match the Win32 layout.
+    form ScreenBufferInfo {
+        var sizeX: i16, var sizeY: i16,
+        var cursorX: i16, var cursorY: i16,
+        var attributes: i16,
+        var windowLeft: i16, var windowTop: i16,
+        var windowRight: i16, var windowBottom: i16,
+        var maxX: i16, var maxY: i16
+    };
+
+    namespace def {
+        namespace id {
+            var STD_INPUT: int = 0;
+            var STD_OUTPUT: int = 1;
+        };
+    };
+
+    var width: int = 0;
+    var height: int = 1;
+
+    namespace size {
+        // Terminal size: dim 0 -> columns, dim 1 -> lines.
+        // Falls back to 80x25 when stdout is not a console (pipes, CI).
+        dot get(dim: int) -> int {
+            var info: ScreenBufferInfo;
+            var handle: char* = GetStdHandle(-11);
+            if (GetConsoleScreenBufferInfo(handle, &info) == 0) {
+                if (dim == 0) { return 80; };
+                return 25;
+            };
+            var w: int = info.windowRight - info.windowLeft + 1;
+            var h: int = info.windowBottom - info.windowTop + 1;
+            if (w <= 0) { w = 80; };
+            if (h <= 0) { h = 25; };
+            if (dim == 0) {
+                return w;
+            };
+            return h;
+        };
+    };
+
+    namespace kin {
+        // Non-blocking key poll (WIP, Windows console via _kbhit/_getch).
+        dot poll() -> int {
+            if (_kbhit() == 0) { return 0; };
+            var c: int = _getch();
+            // Arrow/function keys on Windows come as 0 or 224 prefix + code.
+            if (c == 0 || c == 224) {
+                var c2: int = _getch();
+                if (c2 == 72) { return 119; }; // up -> w
+                if (c2 == 80) { return 115; }; // down -> s
+                if (c2 == 75) { return 97; };  // left -> a
+                if (c2 == 77) { return 100; }; // right -> d
+                return c2;
+            };
+            return c;
+        };
+    };
+
+    // Writes an integer to stdout.
+    dot out(n: int) -> sout {
+        if (n < 0) { _write(1, "-", 1); n = 0 - n; };
+        if (n == 0) { _write(1, "0", 1); return 0; };
+        var buf: int[32];
+        var i: int = 0;
+        while (n > 0) {
+            var d: int = n % 10;
+            buf[i] = 48 + d;
+            i = i + 1;
+            n = n / 10;
+        };
+        while (i > 0) {
+            i = i - 1;
+            var ch: int = buf[i];
+            if (ch == 48) { _write(1, "0", 1); };
+            if (ch == 49) { _write(1, "1", 1); };
+            if (ch == 50) { _write(1, "2", 1); };
+            if (ch == 51) { _write(1, "3", 1); };
+            if (ch == 52) { _write(1, "4", 1); };
+            if (ch == 53) { _write(1, "5", 1); };
+            if (ch == 54) { _write(1, "6", 1); };
+            if (ch == 55) { _write(1, "7", 1); };
+            if (ch == 56) { _write(1, "8", 1); };
+            if (ch == 57) { _write(1, "9", 1); };
+        };
+        return 0;
+    };
+
+    // Writes a NUL-terminated string to stdout.
+    dot out(text: char*) -> sout {
+        _write(1, text, strlen(text));
+        return 0;
+    };
+
+    // Writes a NUL-terminated string to stdout followed by a newline.
+    dot outln(text: char*) -> sout {
+        _write(1, text, strlen(text));
+        _write(1, "\n", 1);
+        return 0;
+    };
+
+    // Writes a single character to stdout.
+    dot out_char(c: int) -> int {
+        return putchar(c);
+    };
+
+    // Writes a newline to stdout.
+    dot out_line() -> sout {
+        _write(1, "\n", 1);
+        return 0;
+    };
+
+    // Sends a NUL-terminated string to the given file descriptor.
+    dot send(fd: int, text: char*) -> int {
+        return _write(fd, text, strlen(text));
+    };
+
+    // Writes a screen buffer row by row.
+    // If maxColumns/maxLines are not provided, query terminal size.
+    dot bout(buf: char*, maxColumns: int, maxLines: int, flush: bool = true) -> int {
+        enable_ansi();
+        var cols: int = maxColumns;
+        var rows: int = maxLines;
+        if (cols <= 0) { cols = size.get(width); };
+        if (rows <= 0) { rows = size.get(height); };
+        if (cols <= 0) { cols = 80; };
+        if (rows <= 0) { rows = 25; };
+        // A row that fills the terminal already wraps; an explicit newline
+        // there would double every line and scroll the screen.
+        var termCols: int = size.get(width);
+        var needNewline: bool = cols < termCols;
+        var i: int = 0;
+        while (i < rows) {
+            _write(1, buf + (i * cols), cols);
+            if (needNewline) { _write(1, "\n", 1); };
+            i = i + 1;
+        };
+        return 0;
+    };
+
+    // Default: query terminal size itself.
+    dot bout(buf: char*, flush: bool = true) -> int {
+        var cols: int = 80;
+        var rows: int = 25;
+        return bout(buf, cols, rows, flush);
+    };
+
+    // Returns a buffer handle for buffered I/O.
+    dot buffer() -> char* {
+        return "";
+    };
+
+    // Returns a stream handle for the given file descriptor.
+    dot stream(fd: int) -> int {
+        return fd;
+    };
+};

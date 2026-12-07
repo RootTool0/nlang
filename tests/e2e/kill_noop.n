@@ -1,0 +1,5 @@
+dot main() -> sout {
+    var x: int = 1;
+    kill(x);
+    return 0;
+};

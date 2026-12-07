@@ -1,0 +1,8 @@
+dot calc(int x) -> result: int {
+    result = x + 2;
+};
+
+dot main() -> sout {
+    if (calc(4) != 6) { return 1; };
+    return 0;
+};

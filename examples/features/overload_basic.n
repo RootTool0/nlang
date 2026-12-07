@@ -1,0 +1,7 @@
+dot greet() -> int { return 1; };
+dot greet(x: int) -> int { return x; };
+dot main() -> sout {
+    if (greet() != 1) { return 1; };
+    if (greet(7) != 7) { return 2; };
+    return 0;
+};

@@ -1,0 +1,8 @@
+// Null pointer literal example.
+dot main() -> sout {
+    var p: char* = null;
+    if (p == 0) {
+        return 0;
+    };
+    return 1;
+};

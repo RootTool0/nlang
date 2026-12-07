@@ -1,0 +1,9 @@
+﻿dot myFallback(v: int) -> int {
+    return 42;
+};
+@def CAST_FALLBACK: auto = myFallback;
+dot main() -> int {
+    var big: i64 = 300;
+    var small: i8 = big ?-> i8;
+    return small;
+};

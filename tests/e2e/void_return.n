@@ -1,0 +1,7 @@
+dot f() -> void {
+    return;
+};
+dot main() -> sout {
+    f();
+    return 0;
+};

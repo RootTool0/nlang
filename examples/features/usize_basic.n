@@ -1,0 +1,9 @@
+// Basic usize example.
+dot main() -> sout {
+    var n: usize = 4;
+    var m: usize = n + 2;
+    if (m != 6) {
+        return 1;
+    };
+    return 0;
+};

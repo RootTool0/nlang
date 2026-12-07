@@ -1,0 +1,8 @@
+﻿dot foo() -> int {
+    if (MAX_CELLS > 10) { return 1; };
+    return 0;
+};
+dot main() -> sout {
+    var MAX_CELLS: int = 4096;
+    return foo();
+};

@@ -1,0 +1,6 @@
+// kill() is parsed as a statement (no-op in this form).
+dot main() -> sout {
+    var x: int = 1;
+    kill(x);
+    return 0;
+};

@@ -1,0 +1,11 @@
+// Milestone M6: fixed-size arrays, initializer lists, indexing, element store.
+dot main() -> sout {
+    var a: int[3] = [1, 2, 3];
+    var s: int = a[0] + a[1] + a[2];
+    a[1] = 10;
+    var msg: char* = "AB";
+    if (msg[0] != 65 || msg[1] != 66) {
+        return 9;
+    };
+    return s + a[1]; // 6 + 10
+};

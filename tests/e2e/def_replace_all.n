@@ -1,0 +1,7 @@
+// @!def Replace-All: replace earlier definitions of the same key.
+@def value: int = 1;
+@!def value: int = 42;
+
+dot main() -> sout {
+    return value;
+};

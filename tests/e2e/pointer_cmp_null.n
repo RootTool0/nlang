@@ -1,0 +1,7 @@
+dot main() -> sout {
+    var p: char* = null;
+    var q: char* = null;
+    if (p != q) { return 1; };
+    if (p == 0) { return 0; };
+    return 2;
+};

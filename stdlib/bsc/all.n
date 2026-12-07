@@ -1,0 +1,18 @@
+﻿// Convenience module: common cross-platform bsc modules.
+// Includes portable modules only. Platform-specific modules are not included
+// by default (uncomment the one you need):
+//   @add("bsc/winapi.n");  // Windows API
+//   @add("bsc/lxapi.n");   // Linux API
+//   @add("bsc/macapi.n");  // macOS API
+//   @add("bsc/thread.n");  // WinNT-backed threading (kernel32)
+
+@add("bsc/math.n");
+@add("bsc/str.n");
+@add("bsc/mem.n");
+@add("bsc/bits.n");
+@add("bsc/fs.n");
+@add("bsc/proc.n");
+@add("bsc/hmath.n");
+@add("bsc/bdata.n");
+@add("bsc/async.n");
+@add("bsc/io.n");

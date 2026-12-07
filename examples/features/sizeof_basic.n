@@ -1,0 +1,7 @@
+dot main() -> sout {
+    if (sizeof(int) != 4) { return 1; };
+    if (sizeof(i64) != 8) { return 2; };
+    if (sizeof(char) != 1) { return 3; };
+    if (sizeof(usize) != 8) { return 4; };
+    return 0;
+};

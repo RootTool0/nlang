@@ -1,0 +1,4 @@
+dot main() -> int {
+    var c: char = '';
+    return c -> int;
+};

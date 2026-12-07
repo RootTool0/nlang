@@ -1,0 +1,13 @@
+class Point {
+    public {
+        var x: int;
+        var y: int;
+    };
+};
+
+dot main() -> sout {
+    var p: Point;
+    p.x = 10;
+    p.y = 20;
+    return p.x + p.y;
+};

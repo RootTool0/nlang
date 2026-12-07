@@ -1,0 +1,35 @@
+// Windows API bindings (kernel32, minimal real surface).
+namespace winapi {
+    @extern("kernel32") {
+        dot GetCurrentProcessId() -> int;
+        dot GetCurrentThreadId() -> int;
+        dot GetLastError() -> int;
+        dot Sleep(ms: int) -> void;
+        dot GetTickCount() -> int;
+    };
+
+    // Current process ID.
+    dot pid() -> int {
+        return GetCurrentProcessId();
+    };
+
+    // Current thread ID.
+    dot tid() -> int {
+        return GetCurrentThreadId();
+    };
+
+    // Last Win32 error code for the current thread.
+    dot last_error() -> int {
+        return GetLastError();
+    };
+
+    // Sleep for the given number of milliseconds.
+    dot sleep_ms(ms: int) -> void {
+        Sleep(ms);
+    };
+
+    // Milliseconds since system start (wraps every ~49.7 days).
+    dot tick_count() -> int {
+        return GetTickCount();
+    };
+};

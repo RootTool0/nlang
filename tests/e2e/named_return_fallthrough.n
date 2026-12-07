@@ -1,0 +1,5 @@
+﻿dot foo() -> pos: int { pos = 5; };
+dot main() -> int {
+    if (foo() != 5) { return 1; };
+    return 0;
+};

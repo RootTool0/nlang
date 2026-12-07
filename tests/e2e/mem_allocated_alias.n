@@ -1,0 +1,16 @@
+@extern {
+    dot malloc(usize size) -> char*;
+    dot free(char* ptr) -> void;
+};
+
+namespace mem {
+    dot allocated(size: int) -> char* { return malloc(size); };
+    dot freed(ptr: char*) -> void { free(ptr); };
+};
+
+dot main() -> sout {
+    var p: char* = mem::allocated(8);
+    if (p == 0) { return 2; };
+    mem::freed(p);
+    return 0;
+};

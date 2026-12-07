@@ -1,0 +1,72 @@
+// Basic N standard library: big-data/buffer index helpers.
+namespace bdata {
+    dot offset(index: int, item_size: int) -> int {
+        return index * item_size;
+    };
+
+    dot in_range(index: int, len: int) -> int {
+        if (index >= 0) {
+            if (index < len) {
+                return 1;
+            };
+        };
+        return 0;
+    };
+
+    dot clamp_index(index: int, len: int) -> int {
+        if (index < 0) {
+            return 0;
+        };
+        if (index >= len) {
+            return len - 1;
+        };
+        return index;
+    };
+
+    dot fill_sum(a: int, b: int) -> int {
+        return a + b;
+    };
+
+    dot span_bytes(count: int, item_size: int) -> int {
+        return count * item_size;
+    };
+
+    dot end_offset(index: int, item_size: int) -> int {
+        return (index + 1) * item_size;
+    };
+
+    dot is_empty(len: int) -> int {
+        if (len <= 0) {
+            return 1;
+        };
+        return 0;
+    };
+
+    dot last_index(len: int) -> int {
+        if (len <= 0) {
+            return 0;
+        };
+        return len - 1;
+    };
+
+    dot ptr_at(base: int, index: int, item_size: int) -> int {
+        return base + (index * item_size);
+    };
+
+    dot advance(off: int, bytes: int) -> int {
+        return off + bytes;
+    };
+
+    dot fits_range(start: int, count: int, len: int) -> int {
+        if (start < 0) {
+            return 0;
+        };
+        if (count < 0) {
+            return 0;
+        };
+        if ((start + count) <= len) {
+            return 1;
+        };
+        return 0;
+    };
+};

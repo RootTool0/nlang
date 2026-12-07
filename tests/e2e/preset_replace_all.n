@@ -1,0 +1,7 @@
+﻿// @!preset Replace-All: replace earlier preset intent.
+@preset("io");
+@!preset("add");
+
+dot main() -> sout {
+    return 0;
+};

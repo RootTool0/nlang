@@ -1,0 +1,24 @@
+class Widget {
+    public {
+        var field: int;
+
+        dot set(v: int) -> void {
+            this.field = v;
+        };
+
+        dot add(v: int) -> void {
+            this.field += v;
+        };
+
+        dot get() -> int {
+            return this.field;
+        };
+    };
+};
+
+dot main() -> sout {
+    var w: Widget;
+    w.set(7);
+    w.add(3);
+    return w.get() - 10;
+};

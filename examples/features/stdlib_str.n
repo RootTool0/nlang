@@ -1,0 +1,9 @@
+@add("bsc/str.n");
+
+dot main() -> sout {
+    var n: int = str::len("abc");
+    if (n == 3) {
+        return 0;
+    };
+    return 1;
+};

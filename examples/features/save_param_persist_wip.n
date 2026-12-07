@@ -1,0 +1,10 @@
+dot counter(step: int, acc: save int = 0) -> int {
+    acc = acc + step;
+    return acc;
+};
+
+dot main() -> sout {
+    if (counter(2) != 2) { return 1; };
+    if (counter(3) != 5) { return 2; };
+    return 0;
+};

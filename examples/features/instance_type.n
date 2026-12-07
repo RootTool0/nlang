@@ -1,0 +1,14 @@
+class B {
+    public {
+        var x: int;
+        dot init() -> void {
+            this.x = 3;
+        };
+    };
+};
+
+dot main() -> sout {
+    var b: instance @ B;
+    b.init();
+    return b.x - 3;
+};
